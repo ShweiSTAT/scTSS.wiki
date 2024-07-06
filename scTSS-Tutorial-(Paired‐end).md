@@ -38,7 +38,7 @@ site (TSS), thus we call the paired-end data as “on-site” data. Most of
 the already available TSS analysis tools are capable of predicting TSS
 clusters based on the mapped genomic positions of the 5’ of the read 1.
 Thus, scTSS will rely on the existing tools to predict TSS clusters for
-each sample. 
+each sample.
 
 <div style="display: flex; justify-content: center;">
     <img src="https://github.com/ShweiSTAT/scTSS/blob/main/vignettes/pairedEndDemo.png" alt="pairedEndDemo" width="400">
@@ -453,7 +453,7 @@ head(DU_input$col_meta)
 #> 6 Sample1_GCTCTGTGTGTTAAGA-1  Sample1 Activated T
 ```
 
-#### DU test
+## DU test
 
 After we have obtained the prepared TSS cluster count matrix and the
 column meta data, we can conduct DU test. We wrapped the DU test
@@ -549,4 +549,3 @@ head(outs)
 #> 5 2.710881e-02   Activated T 0.1958159             B 0.1367188 3.808880e-02
 #> 6 1.012793e-08             B 0.5724138   Activated T 0.3771107 2.801149e-08
 ```
-
