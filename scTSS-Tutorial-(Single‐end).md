@@ -641,7 +641,7 @@ head(DU_input$col_meta)
     ## 5 Sample1_AAACGGGGTAAGTTCC-1       CD8   Healthy  Sample1
     ## 6 Sample1_AAAGATGTCACATACG-1       CD8   Healthy  Sample1
 
-#### DU test
+## DU test
 
 After we have obtained the prepared TSS cluster count matrix and the
 column meta data, we can conduct DU test. We wrapped the DU test
