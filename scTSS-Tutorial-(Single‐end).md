@@ -18,7 +18,7 @@ Sample 1, 2 and 3 are healthy individuals, while Sample 4, 5, 6 are
 patients with a certain type of leukemia. All the blood samples are
 sequenced by 10X Genomics single-end 5’ single-cell RNA-seq. Our final
 goal is to detect differential TSS cluster usage of CD8 cells between
-these two groups of samples
+these two groups of samples.
 
 # Preprocessing
 
