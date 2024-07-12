@@ -12,7 +12,7 @@ library(scTSS)
 ```
 
 The example data for this tutorial can be downloaded from this
-[link](https://www.dropbox.com/scl/fo/6m2xepe4wrleq5yl59w3h/AP8qu3d_1FVUKuHvxMrO9pg?rlkey=5u3h6qfsw4894x3z78ihapuad&st=g7yds674&dl=0).
+[link](https://www.dropbox.com/scl/fo/ko6tscaq190382iuoa8vc/AEKkprSmvHYXw4z2tTjIgNQ?rlkey=hbd0ofjxv23pn1rgc6ngyzzi6&st=89h57qgk&dl=0).
 In this example, we have 6 samples (blood from 6 different human).
 Sample 1, 2 and 3 are healthy individuals, while Sample 4, 5, 6 are
 patients with a certain type of leukemia. All the blood samples are
