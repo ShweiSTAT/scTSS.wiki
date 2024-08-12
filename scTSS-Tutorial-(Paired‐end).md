@@ -54,8 +54,8 @@ TSS clusters are stored in a **.bed** file, please refer to this
 [file](https://www.dropbox.com/scl/fi/hhri3bfxc1tt35jz9ag52/example_SCAFE_clusters.bed?rlkey=u6ztyzfzxmch67eq6ih0qdpa1&st=w1x3l88t&dl=0)
 as an example.
 
-No matter what TSS cluster prediction tools used, we need to at least
-obtain these pieces of information for each sample:
+No matter what TSS cluster prediction tools used, we need to
+obtain the following information for each sample:
 
     - seqnames: the chromosome where the TSS cluster located;
     - start: the start location (on genome) of the TSS cluster;
