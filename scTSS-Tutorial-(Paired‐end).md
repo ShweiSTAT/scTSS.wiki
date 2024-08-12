@@ -157,13 +157,13 @@ head(mergedTSS_clusters)
 #> 6    chr21 17513110 17513118      +
 ```
 
-# Qauntifing the expression for TSS clusters
+# Quantifiying the expression of TSS clusters
 
 After obtaining the merged TSS clusters, we need to quantify the
 single-cell TSS cluster expression (counts) sample by sample, which is
 achieved by function `quantifyTSS`.
 
-The must-have input arguments for `quantifyTSS` are
+The key parameters in `quantifyTSS` are
 
 -   `anno_path`, the path to the genome annotation file, which should be
     in the **.gtf** format;
