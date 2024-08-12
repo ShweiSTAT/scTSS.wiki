@@ -436,20 +436,17 @@ head(DU_input$col_meta)
 
 After we have obtained the prepared TSS cluster count matrix and the
 column meta data, we can conduct DU test. We wrapped the DU test
-functionality into function `DUtest`. This function has these must-have
-arguments:
+functionality into function `DUtest`. This function needs two types of inputs:
 
--   `mat`, `data.matrix` for the count matrix of TSS clusters. The rows
+-   `mat`, `data.matrix` for the count matrix of TSS clusters (returned by `SetMatrixNameSame`). The rows
     are TSS clusters and the columns are cells;
 -   `col_meta`, a data.frame containing the column meta information for
-    “mat”. It has to contain at least these columns: “barcode”,
+    “mat”. It should contain at least these columns: “barcode”,
     “sampleID”, “condition”.
 
-In the example data, our goal is to test the differential TSS cluster
-usage between B and Activated T cells among the blood sample from 5
-human. Thus, the “condition” in this example is the “cell_type” column.
-To accommodate this difference, we only need to change the column names
-for `col_meta` accordingly.
+Since our goal is to test the differential TSS cluster
+usage between cell types in this example, the “condition” corresponds to the “cell_type” column in `col_meta`.
+Therefore, we need to change the corresponding column name in `col_meta` to “condition” using the code below. Similar changes can be made in other applications.
 
 ``` r
 input_mat <- DU_input$TSS_count_matrix
