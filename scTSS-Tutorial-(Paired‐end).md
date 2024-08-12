@@ -506,7 +506,7 @@ statistics:
     minimum average TSS usage.
 -   “pval_adj”, the adjusted *p*-values by Benjamini-Hochberg procedure.
 
-A part of the result is shown below.
+Some example DU test results are shown below.
 
 ``` r
 head(outs)
