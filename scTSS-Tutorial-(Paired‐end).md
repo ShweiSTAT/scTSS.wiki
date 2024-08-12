@@ -46,7 +46,7 @@ each sample.
 
 After the preprocessing step, we need to use the **.bam** files to
 obtain predictions for TSS clusters by a bioinformatics tool compatible
-with. We recommend using SCAFE. Please refer to this
+with on-site data. We recommend using SCAFE. Please refer to this
 [link](https://github.com/chung-lab/SCAFE) for details. After running
 SCAFE (or any other TSS prediction tools of choice), we should obtain a
 prediction of TSS clusters for each sample. As for SCAFE, the predicted
