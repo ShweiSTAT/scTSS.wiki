@@ -13,7 +13,7 @@ library(scTSS)
 
 The example data for this tutorial can be downloaded from this
 [link](https://www.dropbox.com/scl/fo/6m2xepe4wrleq5yl59w3h/AP8qu3d_1FVUKuHvxMrO9pg?rlkey=5u3h6qfsw4894x3z78ihapuad&st=g7yds674&dl=0).
-In this example, we have 5 samples (blood from 5 different human) with
+In this example, we have 5 single-cell samples with
 TSS clusters predicted based on paired-end 5’ single-cell RNA-seq data.
 Our final goal is to detect differential TSS cluster usage between the B
 and Activated T cells across the 5 samples.
