@@ -133,7 +133,7 @@ head(unmerged_TSS_clusters$Sample1)
     #> 5    chr21 33324894 33325021      +
     #> 6    chr21 33325025 33325124      +
 
-An example for merging TSS clusters is shown below.
+The merging step can be performed on the 5 samples using the code below.
 
 ``` r
 # perform TSS merging
