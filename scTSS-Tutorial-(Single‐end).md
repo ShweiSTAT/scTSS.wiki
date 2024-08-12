@@ -228,14 +228,7 @@ head(TSS_clusters_Sample1$adj_TSS_clusters)
 
 # Merging TSS clusters for multiple samples
 
-Due to technical effects during the sequencing or mapping procedures,
-the TSS clusters predicted on each single sample might be a few base
-pairs different, even if they might refer to the exact same promoter (or
-TSS cluster). Thus, merging TSS clusters from multiple samples to obtain
-a unified TSS clusters is necessary for downstream multiple sample
-analysis.
-
-TSS cluster merging is achieved by function `mergeTSS`. The major
+TSS cluster merging is achieved by the function `mergeTSS`. The major
 parameters of `mergeTSS` are
 
 -   `unmerged_TSS_cluster_list`, a `list` of `data.frames`. Every single
@@ -261,8 +254,8 @@ parameters:
 -   `ncore`, an integer and specifies the number of cores used for
     parallel computation. The default is 1.
 
-In the following example, we already have the unmerged TSS clusters
-predicted on the chromosome 21 of the 6 samples separately. The unmerged
+In the following example, suppose we already have the unmerged TSS clusters
+predicted on the 6 samples separately. The unmerged
 TSS clusters are stored in an object named `unmerged_TSS_clusters`,
 which is a `list` object. Within this `list`, the TSS cluster
 predictions are stored in 6 different `data.frame`. Each `data.frame` is
