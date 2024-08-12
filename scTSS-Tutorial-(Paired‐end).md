@@ -88,10 +88,7 @@ head(TSS_clsuterEg)
 
 # Merging TSS clusters for multiple samples
 
-Due to technical effects during the sequencing or mapping procedures,
-the TSS clusters predicted on each single sample might be a few base
-pairs different, even if they might refer to the exact same promoter (or
-TSS cluster). Thus, merging TSS clusters from multiple samples to obtain
+Merging TSS clusters from multiple samples to obtain
 a unified TSS clusters is necessary for downstream multiple sample
 analysis.
 
