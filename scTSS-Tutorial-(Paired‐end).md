@@ -348,9 +348,7 @@ In addition, filtering is performed using the `exp_level` parameter, which repre
     indicating any TSS clusters that are not expressed in all sample
     will be removed.
 
-Since we are only interested in the B cells and Activated T cells,
-before we can run `SetMatrixNameSame`, we need to filter out all other
-cells for each sample. The example code is shown below.
+Below is an example of running `SetMatrixNameSame` assuming we want perform DU analysis between B cells and activated T cells.
 
 ``` r
 # select only B cells and Activated T cells
@@ -359,7 +357,7 @@ for(i in 1:length(quantified_TSS_clusters)){
   temp_Column_meta <- temp_sample$Column_meta
   temp_TSS_cluster_counts <- temp_sample$TSS_cluster_counts
   
-  ## select the barcode for B cells and Activated T cells
+  ## select the barcode for B cells and activated T cells
   selected_barcode <- with(temp_Column_meta,
                            barcode[cell_type%in%c("B","Activated T")])
   
