@@ -189,7 +189,7 @@ TSS_clsuters_Sample1 <- adjustTSS(anno_path= "example_genes.gtf",
     ## [1] "Start adjusting near-site clusters regions..."
     ## [1] "Done!"
 
-`adjustTSS` produce a `list` as output, which includes two elements:
+`adjustTSS` produces a `list` as output, which includes two elements:
 
 -   “learnt_adj_dist”, an integer specifying the learnt adjustment
     distances;
@@ -207,7 +207,6 @@ TSS_clsuters_Sample1 <- adjustTSS(anno_path= "example_genes.gtf",
     -   org_end: the corresponding end location of the near-site regions
         before adjustment.
 
-The example output form `adjustTSS` is shown below:
 
 ``` r
 TSS_clusters_Sample1$learnt_adj_dist
