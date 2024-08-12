@@ -93,7 +93,7 @@ a unified TSS clusters is necessary for downstream multiple sample
 analysis.
 
 TSS cluster merging is achieved by function `mergeTSS`. The major
-parameter of `mergeTSS` is `unmerged_TSS_cluster_list`, a list of data.frames. Every single
+input data of `mergeTSS` is `unmerged_TSS_cluster_list`, a list of data.frames. Every single
 data.frame within this list is the unmerged TSS cluster
 predictions for a sample. Each `data.frame` should contain columns
 listed below with the exact column names:
@@ -103,7 +103,7 @@ listed below with the exact column names:
     -   end: the end location (on genome) of the TSS cluster;
     -   strand: the strand that the TSS cluster is on.
 
-Within the `mergeTSS` function, we also need to pay attention to these
+Within the `mergeTSS` function, we also need to set these
 parameters:
 
 -   `if_paired`, TRUE/FALSE and specifies if the data is paired-end
