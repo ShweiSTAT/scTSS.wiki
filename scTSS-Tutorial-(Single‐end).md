@@ -277,9 +277,6 @@ head(unmerged_TSS_clusters$Sample1)
     ## 3784    chr21  17817727    78      -  17797038 17797115
     ## 3785    chr21  17818985    83      -  17818194 17818276
 
-An example for merging TSS clusters is shown below.
-
-``` r
 # perform TSS merging
 mergedTSS_clusters <- mergeTSS(unmerged_TSS_cluster_list = unmerged_TSS_clusters,
                                if_paired = FALSE,
