@@ -498,47 +498,30 @@ quantified_TSS_clusters <- list(Sample1 = Sample1,
 Before running the DU test, we need to prepare the quantification
 output. The preparation usually consists of two parts:
 
--   Prepare the joint TSS cluster count matrix (of `matrix` format in R)
-    for multiple samples, which can usually be broken down into these
-    steps:
+-   Prepare the joint TSS cluster count matrix for multiple samples, which involve (1) Combine TSS cluster count matrices for multiple samples; (2) Remove lowly expressed TSS clusters; (3) Remove genes that only have only one TSS cluster.
 
-    -   Merge TSS cluster count matrices for multiple samples;
-    -   Remove lowly expressed TSS clusters;
-    -   Remove genes that only have only one TSS clusters (If a gene has
-        only one TSS clusters expressed, the usage of this TSS cluster
-        will remain 100% between cell types or conditions no matter
-        what).
-
--   Prepare the column (cell) meta data (of `data.frame` format) that is
-    corresponding to the joint TSS cluster count matrix.
+-   Prepare the cell meta data (of `data.frame` format) corresponding to the joint TSS cluster count matrix.
 
 To make the preparation easier, we include a function named
 `SetMatrixNameSame` to provide an all-in-one solution.
-`SetMatrixNameSame` has these important argument for input:
-
--   `Quantified_TSS_list`, a `list` of the outputs from the
-    `quantifyTSS` function. Each element of the list is a single output.
-
-There are other argument to control the behavior of `SetMatrixNameSame`:
-
--   `exp_level`, a percentage. Within every sample (specified by
+`SetMatrixNameSame` takes `Quantified_TSS_list` as the main input, which is a `list` of outputs from the
+    `quantifyTSS` function. Each element of the list corresponds to one sample.
+In addition, filtering is performed using the `exp_level` parameter, which represents a percentage. Within every sample (specified by
     “sampleID” in the column meta data), a valid TSS cluster should be
     expressed in more than this percentage of cells. Default is 0,
     indicating any TSS clusters that are not expressed in all sample
     will be removed.
 
-Since we are only interested in the CD8 cells, before we can run
-`SetMatrixNameSame`, we need to filter out all other cells for each
-sample. The example code is shown below.
+Below is an example of running `SetMatrixNameSame` assuming we want perform DU analysis between CD8 cells in control versus disease.
 
 ``` r
-# select only B cells and Activated T cells
+# select only CD8 cells
 for(i in 1:length(quantified_TSS_clusters)){
   temp_sample <- quantified_TSS_clusters[[i]]
   temp_Column_meta <- temp_sample$Column_meta
   temp_TSS_cluster_counts <- temp_sample$TSS_cluster_counts
 
-  ## select the barcode for B cells and Activated T cells
+  ## select the barcode for CD8 cells
   selected_barcode <- with(temp_Column_meta,
                            barcode[cell_type%in%c("CD8")])
 
