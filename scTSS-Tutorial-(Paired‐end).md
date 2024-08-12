@@ -157,7 +157,7 @@ head(mergedTSS_clusters)
 #> 6    chr21 17513110 17513118      +
 ```
 
-# Quantifiying the expression of TSS clusters
+# Quantifying the expression of TSS clusters
 
 After obtaining the merged TSS clusters, we need to quantify the
 single-cell TSS cluster expression (counts) sample by sample, which is
@@ -182,29 +182,9 @@ The key parameters in `quantifyTSS` are
     as cell types or the sample’s demographic information (age, gender,
     etc.).
 
-These are the other parameters that also control the behaviors of
-`quantifyTSS`:
-
--   `gene_of_interest`, a vector of characters and specifies the genes
-    for which the TSS quantification should be performed. The default is
-    set to `NULL`, which means all the genes in the **.gtf** file are
-    considered. The input gene names should be compatible to the
-    **.gtf** file;
--   `read_number`, an integer specifying the minim number of reads that
-    should be assigned to a valid TSS clusters within this sample. This
-    is used to filter out lowly expressed TSS clusters. Defaults to 50.
--   `reads_percentage`, a percentage specifying the minim percentage of
-    reads on a gene that should be assigned to a valid TSS clusters
-    within this sample. This is used to filter out lowly expressed TSS
-    clusters. Defaults to 0.05.
--   `if_paired`, TRUE/FALSE and specifies if the data is paired-end
-    (TRUE) or single-end (FALSE). The default is TRUE;
--   `ncore`, an integer and specifies the number of cores used for
-    parallel computation. The default is 1.
-
 In the following example, we use the merged TSS clusters from the 5
 samples as the input `tss_clusters` to be quantified. Since the TSS
-cluster quantification is repetitive for all the 5 samples, we only show
+cluster quantification is performed independently on each single-cell sample, we only show
 an example for “Sample1”. The cell meta data for Sample1 is stored in an
 object named `sample1_meta`.
 
@@ -260,7 +240,7 @@ the meta information for each of the columns (cells) in
 `TSS_cluster_counts`. The columns in TSS_cluster_counts and the rows in
 `Column_meta` have one on one correspondence.
 
-In the `TSS_cluster_counts`,each TSS clusters being quantified is given
+In the `TSS_cluster_counts`, each TSS clusters being quantified is given
 a unique name, which is coded as
 \[chromosome\]:\[gene\]:\[start\]:\[end\]:\[strand\]. For example
 chr21:ENSG00000141956:41879301:41879351:-.
@@ -297,6 +277,27 @@ head(Sample1_quantified$Column_meta)
 #> 5 Sample1_AAACGGGTCACCAGGC-1  Sample1 CD14+ Mono
 #> 6 Sample1_AAACGGGTCTTGTACT-1  Sample1 CD14+ Mono
 ```
+
+These are the other parameters that also control the behaviors of
+`quantifyTSS`:
+
+-   `gene_of_interest`, a vector of characters and specifies the genes
+    for which the TSS quantification should be performed. The default is
+    set to `NULL`, which means all the genes in the **.gtf** file are
+    considered. The input gene names should be compatible to the
+    **.gtf** file;
+-   `read_number`, an integer specifying the minimum number of reads that
+    should be assigned to a valid TSS clusters within this sample. This
+    is used to filter out lowly expressed TSS clusters. Defaults to 50.
+-   `reads_percentage`, a percentage specifying the minim percentage of
+    reads on a gene that should be assigned to a valid TSS clusters
+    within this sample. This is used to filter out lowly expressed TSS
+    clusters. Defaults to 0.05.
+-   `if_paired`, TRUE/FALSE and specifies if the data is paired-end
+    (TRUE) or single-end (FALSE). The default is TRUE;
+-   `ncore`, an integer and specifies the number of cores used for
+    parallel computation. The default is 1.
+
 
 # Differential TSS usage (DU) test
 
