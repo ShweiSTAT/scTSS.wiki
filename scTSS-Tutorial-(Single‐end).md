@@ -277,13 +277,14 @@ head(unmerged_TSS_clusters$Sample1)
     ## 3784    chr21  17817727    78      -  17797038 17797115
     ## 3785    chr21  17818985    83      -  17818194 17818276
 
+``` r
 # perform TSS merging
 mergedTSS_clusters <- mergeTSS(unmerged_TSS_cluster_list = unmerged_TSS_clusters,
                                if_paired = FALSE,
                                ncore = 1)
 ```
 
-For single-end data, the `mergeTSS` returns a list, which has two
+For single-end data, `mergeTSS` returns a list, which has two
 elements. The first element is “merged_TSS_cluster_table”, which is a
 `data.frame` for the merged TSS clusters across all the samples.
 “merged_TSS_cluster_table” has these columns:
@@ -295,9 +296,8 @@ elements. The first element is “merged_TSS_cluster_table”, which is a
 -   “strand”, the strand where the TSS clusters are on.
 
 The other element is a `list` of `data.frame` named “cluster_to_region”.
-Each of these `data.frame` is corresponding to a sample and is required
-for the TSS quantification step below. An example for the merged TSS
-clusters is shown below.
+Each of these `data.frame` corresponds to a sample and is required
+for the TSS quantification step below. 
 
 ``` r
 # example for merged_TSS_cluster_table
@@ -325,13 +325,13 @@ head(mergedTSS_clusters$cluster_to_region$Sample1)
     ## 5    chr21  36156871    25      +  36164754 36164778
     ## 6    chr21  29288011   120      +  29299477 29299596
 
-# Qauntifing the expression for TSS clusters
+# Quantifying the expression for TSS clusters
 
 After obtaining the merged TSS clusters, we need to quantify the
 single-cell TSS cluster expression (counts) sample by sample, which is
 achieved by function `quantifyTSS`.
 
-The must-have input arguments for `quantifyTSS` are
+The mnecessary input arguments for `quantifyTSS` are
 
 -   `anno_path`, the path to the genome annotation file, which should be
     in the **.gtf** format;
@@ -370,11 +370,9 @@ These are the other parameters that also control the behaviors of
 -   `ncore`, an integer and specifies the number of cores used for
     parallel computation. The default is 1.
 
-In the following example, we use the `cluster_to_region` (which is the
+In the following example on Sample 1, we use the `cluster_to_region` (the
 output from `mergeTSS`) as the input `tss_clusters` to be quantified.
-Since the TSS cluster quantification is repetitive for all the samples,
-we only show an example for “Sample 1”. The cell meta data for Sample 1
-is stored in an object named `sample1_meta`.
+The cell meta data for Sample 1 is stored in an object named `sample1_meta`.
 
 ``` r
 # read in the cell_meta for Sample1
