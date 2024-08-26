@@ -66,9 +66,9 @@ For the SCAFE output, these information are stored in columns “V1”
 (seqnames), “V2” (start), “V3” (end) and “V5” (strand).
 
 ``` r
-TSS_clsuterEg <- read.delim("example_SCAFE_clusters.bed",
+TSS_clusterEg <- read.delim("example_SCAFE_clusters.bed",
                              header = 0)
-head(TSS_clsuterEg)
+head(TSS_clusterEg)
 ```
 
     #>     V1     V2     V3                   V4  V5 V6     V7     V8         V9 V10
@@ -249,7 +249,7 @@ chr21:ENSG00000141956:41879301:41879351:-.
 # example of the TSS quantification output for Sample1
 
 ## TSS cluster counts
-head(Sample1_quantified$TSS_clsuter_counts[,1:3])
+head(Sample1_quantified$TSS_cluster_counts[,1:3])
 #>                                 TSS_clusters Sample1_AAACCTGAGAGTGAGA-1
 #>                                       <char>                      <int>
 #> 1: chr21:ENSG00000141956:41879301:41879351:-                          0
@@ -384,7 +384,7 @@ DU_input <- SetMatrixNameSame(Quantified_TSS_list = quantified_TSS_clusters,
 #> [1] "In sample Sample4 529 TSS clusters were delected for low expression."
 #> [1] "In sample Sample5 491 TSS clusters were delected for low expression."
 #> [1] "887 TSS clusters were delected for being the single TSS cluster on gene."
-#> [1] "632 TSS clsuters on 274 genes are in the final output."
+#> [1] "632 TSS clusters on 274 genes are in the final output."
 ```
 
 `SetMatrixNameSame` returns a list containing these two elements:
