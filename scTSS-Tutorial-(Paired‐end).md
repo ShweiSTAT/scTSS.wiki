@@ -238,7 +238,7 @@ Sample1_quantified <- quantifyTSS(anno_path = "example.gtf",
 TSS clusters at cell level. 2) `Column_meta`, a `data.frame` containing
 the meta information for each of the columns (cells) in
 `TSS_cluster_counts`. The columns in TSS_cluster_counts and the rows in
-`Column_meta` have one on one correspondence.
+`Column_meta` have one-to-one correspondence.
 
 In the `TSS_cluster_counts`, each TSS clusters being quantified is given
 a unique name, which is coded as
@@ -248,7 +248,7 @@ chr21:ENSG00000141956:41879301:41879351:-.
 ``` r
 # example of the TSS quantification output for Sample1
 
-## TSS cluster counts
+## TSS cluster counts, showing two cells in Sample1
 head(Sample1_quantified$TSS_cluster_counts[,1:3])
 #>                                 TSS_clusters Sample1_AAACCTGAGAGTGAGA-1
 #>                                       <char>                      <int>
@@ -316,17 +316,17 @@ example samples and store them in an object called
 
 ``` r
 # read in quantification results
-Sample1 <- readRDS("TSS_quantification_outs/Sample1_quant_outs.rds")
-Sample2 <- readRDS("TSS_quantification_outs/Sample2_quant_outs.rds")
-Sample3 <- readRDS("TSS_quantification_outs/Sample3_quant_outs.rds")
-Sample4 <- readRDS("TSS_quantification_outs/Sample4_quant_outs.rds")
-Sample5 <- readRDS("TSS_quantification_outs/Sample5_quant_outs.rds")
+Sample1_quantified <- readRDS("TSS_quantification_outs/Sample1_quant_outs.rds")
+Sample2_quantified <- readRDS("TSS_quantification_outs/Sample2_quant_outs.rds")
+Sample3_quantified <- readRDS("TSS_quantification_outs/Sample3_quant_outs.rds")
+Sample4_quantified <- readRDS("TSS_quantification_outs/Sample4_quant_outs.rds")
+Sample5_quantified <- readRDS("TSS_quantification_outs/Sample5_quant_outs.rds")
 
-quantified_TSS_clusters <- list(Sample1 = Sample1,
-                                Sample2 = Sample2,
-                                Sample3 = Sample3,
-                                Sample4 = Sample4,
-                                Sample5 = Sample5)
+quantified_TSS_clusters <- list(Sample1 = Sample1_quantified,
+                                Sample2 = Sample2_quantified,
+                                Sample3 = Sample3_quantified,
+                                Sample4 = Sample4_quantified,
+                                Sample5 = Sample5_quantified)
 ```
 
 ## Preparation
