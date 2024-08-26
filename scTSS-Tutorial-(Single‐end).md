@@ -126,8 +126,8 @@ For the TSSr output, these information are stored in columns “chr”
 shown below.
 
 ``` r
-NearSite_clsuter_Sample1 <- readRDS("TSSr_output_example.rds")
-head(NearSite_clsuter_Sample1)
+NearSite_cluster_Sample1 <- readRDS("TSSr_output_example.rds")
+head(NearSite_cluster_Sample1)
 ```
 
     ##    cluster        chr   start     end strand dominant_tss      tags
@@ -174,11 +174,11 @@ Other important inputs are:
 The code below demonstrates how to run `adjustTSS` on Sample 1.
 
 ``` r
-NearSite_clsuter_Sample1 <- NearSite_clsuter_Sample1[,c("chr","start","end","strand")]
-colnames(NearSite_clsuter_Sample1) <- c("seqnames","start","end","strand")
+NearSite_cluster_Sample1 <- NearSite_cluster_Sample1[,c("chr","start","end","strand")]
+colnames(NearSite_cluster_Sample1) <- c("seqnames","start","end","strand")
 
-TSS_clsuters_Sample1 <- adjustTSS(anno_path= "example_genes.gtf",
-                                  clusters = NearSite_clsuter_Sample1,
+TSS_cluster_Sample1 <- adjustTSS(anno_path= "example_genes.gtf",
+                                  clusters = NearSite_cluster_Sample1,
                                   mappedTSS =  mappedTSS_Sample1,
                                   learning_methods = "weighted_mean",
                                   ncore = 1)
@@ -427,7 +427,7 @@ chr21:ENSG00000141956:41879301:21:-.
 ``` r
 # example of the TSS quantification output for Sample 1
 
-## TSS cluster counts
+## TSS cluster counts, showing two cells for Sample 1
 head(Sample1_quantified$TSS_cluster_counts[,1:3])
 ```
 
@@ -472,25 +472,25 @@ Suppose we have quantified all the 6 samples beforehand and the
 quantification output can be found under the folder
 `TSS_quantification_outs` within the example data folder.
 
-In the chunk below, we read in the quantification results for the 5
+In the chunk below, we read in the quantification results for the 6
 example samples and store them in an object called
 `Quantified_TSS_clusters`, which is a `list`.
 
 ``` r
 # read in quantification results
-Sample1 <- readRDS("TSS_quantification_outs/Sample1_quantification_out.rds")
-Sample2 <- readRDS("TSS_quantification_outs/Sample2_quantification_out.rds")
-Sample3 <- readRDS("TSS_quantification_outs/Sample3_quantification_out.rds")
-Sample4 <- readRDS("TSS_quantification_outs/Sample4_quantification_out.rds")
-Sample5 <- readRDS("TSS_quantification_outs/Sample5_quantification_out.rds")
-Sample6 <- readRDS("TSS_quantification_outs/Sample6_quantification_out.rds")
+Sample1_quantified <- readRDS("TSS_quantification_outs/Sample1_quantification_out.rds")
+Sample2_quantified <- readRDS("TSS_quantification_outs/Sample2_quantification_out.rds")
+Sample3_quantified <- readRDS("TSS_quantification_outs/Sample3_quantification_out.rds")
+Sample4_quantified <- readRDS("TSS_quantification_outs/Sample4_quantification_out.rds")
+Sample5_quantified <- readRDS("TSS_quantification_outs/Sample5_quantification_out.rds")
+Sample6_quantified <- readRDS("TSS_quantification_outs/Sample6_quantification_out.rds")
 
-quantified_TSS_clusters <- list(Sample1 = Sample1,
-                                Sample2 = Sample2,
-                                Sample3 = Sample3,
-                                Sample4 = Sample4,
-                                Sample5 = Sample5,
-                                Sample6 = Sample6)
+quantified_TSS_clusters <- list(Sample1 = Sample1_quantified,
+                                Sample2 = Sample2_quantified,
+                                Sample3 = Sample3_quantified,
+                                Sample4 = Sample4_quantified,
+                                Sample5 = Sample5_quantified,
+                                Sample6 = Sample6_quantified)
 ```
 
 ## Preparation
@@ -551,7 +551,7 @@ DU_input <- SetMatrixNameSame(Quantified_TSS_list = quantified_TSS_clusters,
     ## [1] "In sample Sample5 29 TSS clusters were delected for low expression."
     ## [1] "In sample Sample6 5 TSS clusters were delected for low expression."
     ## [1] "59 TSS clusters were delected for being the single TSS cluster on gene."
-    ## [1] "201 TSS clsuters on 35 genes are in the final output."
+    ## [1] "201 TSS cluster on 35 genes are in the final output."
 
 `SetMatrixNameSame` returns a list containing these two elements:
 
