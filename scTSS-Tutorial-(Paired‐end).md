@@ -173,7 +173,7 @@ The key parameters in `quantifyTSS` are
 -   `tss_clusters`, a `data.frame` specifies the TSS clusters to be
     quantified. For paired-end data, these columns should be included:
     seqnames, start, end and strand;
--   `cell_meta`, a data.frame specifies the meta information for each
+-   `cell_meta`, a `data.frame` specifies the meta information for each
     cell. “barcode” and “sampleID” must be included as columns.
     “barcode” specifies the barcodes for each of the cells to be
     quantified in this sample; “sampleID” is a unique ID for each
@@ -438,9 +438,9 @@ After we have obtained the prepared TSS cluster count matrix and the
 column meta data, we can conduct DU test. We wrapped the DU test
 functionality into function `DUtest`. This function needs two types of inputs:
 
--   `mat`, `data.matrix` for the count matrix of TSS clusters (returned by `SetMatrixNameSame`). The rows
+-   `mat`, a `data.matrix` for the count matrix of TSS clusters (returned by `SetMatrixNameSame`). The rows
     are TSS clusters and the columns are cells;
--   `col_meta`, a data.frame containing the column meta information for
+-   `col_meta`, a `data.frame` containing the column meta information for
     “mat”. It should contain at least these columns: “barcode”,
     “sampleID”, “condition”.
 
