@@ -544,13 +544,13 @@ DU_input <- SetMatrixNameSame(Quantified_TSS_list = quantified_TSS_clusters,
                               exp_level = 0)
 ```
 
-    ## [1] "In sample Sample1 15 TSS clusters were delected for low expression."
-    ## [1] "In sample Sample2 17 TSS clusters were delected for low expression."
-    ## [1] "In sample Sample3 1 TSS clusters were delected for low expression."
-    ## [1] "In sample Sample4 2 TSS clusters were delected for low expression."
-    ## [1] "In sample Sample5 29 TSS clusters were delected for low expression."
-    ## [1] "In sample Sample6 5 TSS clusters were delected for low expression."
-    ## [1] "59 TSS clusters were delected for being the single TSS cluster on gene."
+    ## [1] "In sample Sample1 15 TSS clusters were removed for low expression."
+    ## [1] "In sample Sample2 17 TSS clusters were removed for low expression."
+    ## [1] "In sample Sample3 1 TSS clusters were removed for low expression."
+    ## [1] "In sample Sample4 2 TSS clusters were removed for low expression."
+    ## [1] "In sample Sample5 29 TSS clusters were removed for low expression."
+    ## [1] "In sample Sample6 5 TSS clusters were removed for low expression."
+    ## [1] "59 TSS clusters were removed for being the single TSS cluster on gene."
     ## [1] "201 TSS cluster on 35 genes are in the final output."
 
 `SetMatrixNameSame` returns a list containing these two elements:
