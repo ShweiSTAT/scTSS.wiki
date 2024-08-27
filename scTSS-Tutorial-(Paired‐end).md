@@ -378,12 +378,12 @@ for(i in 1:length(quantified_TSS_clusters)){
 # running SetMatrixNameSame
 DU_input <- SetMatrixNameSame(Quantified_TSS_list = quantified_TSS_clusters,
                               exp_level = 0)
-#> [1] "In sample Sample1 513 TSS clusters were delected for low expression."
-#> [1] "In sample Sample2 581 TSS clusters were delected for low expression."
-#> [1] "In sample Sample3 568 TSS clusters were delected for low expression."
-#> [1] "In sample Sample4 529 TSS clusters were delected for low expression."
-#> [1] "In sample Sample5 491 TSS clusters were delected for low expression."
-#> [1] "887 TSS clusters were delected for being the single TSS cluster on gene."
+#> [1] "In sample Sample1 513 TSS clusters were removed for low expression."
+#> [1] "In sample Sample2 581 TSS clusters were removed for low expression."
+#> [1] "In sample Sample3 568 TSS clusters were removed for low expression."
+#> [1] "In sample Sample4 529 TSS clusters were removed for low expression."
+#> [1] "In sample Sample5 491 TSS clusters were removed for low expression."
+#> [1] "887 TSS clusters were removed for being the single TSS cluster on gene."
 #> [1] "632 TSS clusters on 274 genes are in the final output."
 ```
 
