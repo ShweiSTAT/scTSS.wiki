@@ -661,7 +661,6 @@ statistics:
     usage.
 -   “min_usage”, the average TSS usage for the condition that has the
     minimum average TSS usage.
--   “pval_adj”, the adjusted *p*-values by Benjamini-Hochberg procedure.
 
 A part of the result is shown below.
 
@@ -676,10 +675,10 @@ head(outs)
     ## 4 chr17:ENSG00000067596:43483946:10:+            670           196 0.93587187
     ## 5 chr17:ENSG00000067596:43483956:49:+            670           573 0.69780500
     ## 6 chr17:ENSG00000067596:43484019:17:+            670           285 0.09595541
-    ##   max_usage_con  max_usage min_usage_con  min_usage  pval_adj
-    ## 1       Healthy 0.77709115        Cancer 0.77544017 0.5246477
-    ## 2        Cancer 0.22455983       Healthy 0.22290885 0.5246477
-    ## 3       Healthy 0.16842105        Cancer 0.15267176 0.5211502
-    ## 4        Cancer 0.09564436       Healthy 0.09554656 0.9514594
-    ## 5       Healthy 0.60404858        Cancer 0.59901212 0.7836887
-    ## 6        Cancer 0.15267176       Healthy 0.13198381 0.4120438
+    ##   max_usage_con  max_usage min_usage_con  min_usage 
+    ## 1       Healthy 0.77709115        Cancer 0.77544017
+    ## 2        Cancer 0.22455983       Healthy 0.22290885
+    ## 3       Healthy 0.16842105        Cancer 0.15267176
+    ## 4        Cancer 0.09564436       Healthy 0.09554656
+    ## 5       Healthy 0.60404858        Cancer 0.59901212
+    ## 6        Cancer 0.15267176       Healthy 0.13198381
