@@ -504,7 +504,6 @@ statistics:
     usage.
 -   “min_usage”, the average TSS usage for the condition that has the
     minimum average TSS usage.
--   “pval_adj”, the adjusted *p*-values by Benjamini-Hochberg procedure.
 
 Some example DU test results are shown below.
 
@@ -517,11 +516,11 @@ head(outs)
 #> 4   chr1:ENSG00000001461:24415769:24415813:+            200           168
 #> 5   chr1:ENSG00000001461:24415815:24415889:+            200            35
 #> 6 chr1:ENSG00000007341:112619117:112619127:-             96            47
-#>           pval max_usage_con max_usage min_usage_con min_usage     pval_adj
-#> 1 6.145880e-02             B 0.2180451   Activated T 0.1295337 8.171484e-02
-#> 2 2.556673e-02   Activated T 0.4870466             B 0.3684211 3.608730e-02
-#> 3 4.709969e-01             B 0.4135338   Activated T 0.3834197 5.210668e-01
-#> 4 2.710881e-02             B 0.8632812   Activated T 0.8041841 3.808880e-02
-#> 5 2.710881e-02   Activated T 0.1958159             B 0.1367188 3.808880e-02
-#> 6 1.012793e-08             B 0.5724138   Activated T 0.3771107 2.801149e-08
+#>           pval max_usage_con max_usage min_usage_con min_usage     
+#> 1 6.145880e-02             B 0.2180451   Activated T 0.1295337 
+#> 2 2.556673e-02   Activated T 0.4870466             B 0.3684211 
+#> 3 4.709969e-01             B 0.4135338   Activated T 0.3834197 
+#> 4 2.710881e-02             B 0.8632812   Activated T 0.8041841 
+#> 5 2.710881e-02   Activated T 0.1958159             B 0.1367188 
+#> 6 1.012793e-08             B 0.5724138   Activated T 0.3771107 
 ```
