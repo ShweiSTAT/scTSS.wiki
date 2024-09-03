@@ -506,11 +506,7 @@ To make the preparation easier, we include a function named
 `SetMatrixNameSame` to provide an all-in-one solution.
 `SetMatrixNameSame` takes `Quantified_TSS_list` as the main input, which is a `list` of outputs from the
     `quantifyTSS` function. Each element of the list corresponds to one sample.
-In addition, filtering is performed using the `exp_level` parameter, which represents a percentage. Within every sample (specified by
-    “sampleID” in the column meta data), a valid TSS cluster should be
-    expressed in more than this percentage of cells. Default is 0,
-    indicating any TSS clusters that are not expressed in all sample
-    will be removed.
+In addition, filtering is performed using the `exp_level` parameter, which represents a percentage. Combined with parameter `filtering_level`, we can control how we filter out lowly expressed TSS clusters. If `filtering_level` is "cell" (default), within every sample (specified by “sampleID” in the column meta data), a valid TSS cluster should be expressed in more than this percentage of cells. If `filtering_level` is "sample", a valid TSS cluster should be expressed in more than this percentage of samples. Default of `exp_level` is 0. If we set `filtering_level` to "cell",  `exp_level = 0` indicates that any TSS clusters that are not expressed in all sample will be removed. If we set `filtering_level` to "sample", `exp_level = 0` indicates that no TSS cluster will be removed, except for it not being expressed in any samples. 
 
 Below is an example of running `SetMatrixNameSame` assuming we want perform DU analysis between CD8 cells in control versus disease.
 
