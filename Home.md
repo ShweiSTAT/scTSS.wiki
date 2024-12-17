@@ -1,4 +1,4 @@
-Welcome to the scTSS wiki!
+Welcome to the main page of scTSS wiki!
 
 scTSS is designed to analyze TSS based on both paired-end and single-end 5' single-cell RNA-seq data.
 
